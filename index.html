@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Filo reto ismael pajuelo</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            parchment: '#FAF7F2',
+            paper: '#F3EDE2',
+            ink: '#1F1D1A',
+            muted: '#6E665B',
+            gold: '#B08946',
+            goldLight: '#E8D9BC',
+            sage: '#4F6354',
+            rust: '#8F4A3E',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #FAF7F2;
+      color: #1F1D1A;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(176, 137, 70, 0.06), transparent 35%),
+        radial-gradient(circle at 85% 85%, rgba(79, 99, 84, 0.05), transparent 35%);
+    }
+
+    .fade-in {
+      animation: fadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .bar-fill {
+      transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .lock-card {
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+    .lock-card:hover:not(:disabled) {
+      transform: translateY(-2px);
+      border-color: #B08946;
+      box-shadow: 0 8px 24px -10px rgba(31, 29, 26, 0.14);
+    }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col justify-between">
+
+  <!-- Contenedor principal -->
+  <div class="w-full max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-10 flex-grow">
+
+    <!-- Cabecera sutil -->
+    <header class="flex flex-wrap items-center justify-between gap-3 border-b border-ink/10 pb-4 mb-6 sm:mb-8">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-full bg-ink text-parchment flex items-center justify-center font-serif text-lg font-bold shadow-sm">
+          I
+        </div>
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.2em] text-muted font-medium">Meditaciones · Escape Room</p>
+          <h1 class="font-serif text-xl sm:text-2xl font-bold leading-tight">Filo reto ismael pajuelo</h1>
+        </div>
+      </div>
+      <div class="flex items-center gap-2.5">
+        <button id="btn-copy-link" type="button" class="inline-flex items-center gap-1.5 text-xs font-medium bg-paper hover:bg-goldLight/60 text-ink border border-ink/15 px-3.5 py-2 rounded-full transition-colors">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 text-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+          </svg>
+          Copiar enlace de esta app
+        </button>
+      </div>
+    </header>
+
+    <!-- Aviso de enlace compartible -->
+    <div id="link-feedback" class="hidden mb-6 bg-paper border border-gold/40 rounded-2xl px-4 py-3 text-xs sm:text-sm text-ink/85 fade-in">
+      <p id="link-feedback-msg" class="font-medium text-ink mb-1"></p>
+      <p class="text-xs text-muted">
+        Nota: el enlace que se copia es la dirección actual de esta vista previa o alojamiento donde esté publicada la web titulada <strong>«Filo reto ismael pajuelo»</strong> (no crea un dominio nuevo por sí solo si aún no has publicado el archivo en un hosting).
+      </p>
+    </div>
+
+    <!-- PANTALLA 1: INICIO -->
+    <section id="screen-intro" class="fade-in">
+      <div class="bg-paper/80 border border-ink/10 rounded-3xl p-6 sm:p-10 shadow-sm relative overflow-hidden">
+        <div class="max-w-2xl">
+          <span class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-gold font-semibold mb-4">
+            <span class="w-6 h-[1px] bg-gold"></span>
+            Un homenaje interactivo
+          </span>
+          <h2 class="font-serif text-4xl sm:text-5xl font-bold text-ink leading-[1.1] mb-5">
+            El Archivo del Libro I
+          </h2>
+          <p class="text-base sm:text-lg text-ink/80 leading-relaxed mb-4">
+            En el <strong>Libro I de <em>Meditaciones</em></strong>, Marco Aurelio no habla de conquistas ni de grandes discursos: dedica todo un capítulo a dar las gracias a sus padres y maestros por las virtudes cotidianas que aprendió de ellos.
+          </p>
+          <p class="text-sm sm:text-base text-muted leading-relaxed mb-8">
+            Este escape room recorre <strong>tres salas reales</strong> de mi historia —la televisión rota con 2 años, la pared pintada con 3 y los 4 suspensos en 4.º de la ESO— para abrir la puerta a lo que me enseñaron <strong>Fernando y Ángela</strong>.
+          </p>
+
+          <!-- Vista previa de las 3 salas -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-8">
+            <div class="bg-parchment border border-ink/10 rounded-2xl p-4">
+              <p class="text-xs uppercase tracking-wider text-gold font-semibold mb-1">Sala I · 2 años</p>
+              <p class="font-serif text-lg font-semibold leading-snug">La Pantalla Rota</p>
+            </div>
+            <div class="bg-parchment border border-ink/10 rounded-2xl p-4">
+              <p class="text-xs uppercase tracking-wider text-gold font-semibold mb-1">Sala II · 3 años</p>
+              <p class="font-serif text-lg font-semibold leading-snug">El Mural de la Pared</p>
+            </div>
+            <div class="bg-parchment border border-ink/10 rounded-2xl p-4">
+              <p class="text-xs uppercase tracking-wider text-gold font-semibold mb-1">Sala III · 4.º ESO</p>
+              <p class="font-serif text-lg font-semibold leading-snug">Los 4 Suspensos</p>
+            </div>
+          </div>
+
+          <button id="btn-start" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-ink text-parchment hover:bg-gold transition-colors duration-200 px-8 py-4 rounded-2xl font-medium text-base shadow-md">
+            Entrar al Escape Room
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANTALLA 2: DASHBOARD DEL JUEGO -->
+    <section id="screen-game" class="hidden">
+      <!-- Barra superior de estado -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-4 mb-6">
+        <!-- Progreso y llaves -->
+        <div class="md:col-span-5 bg-paper/90 border border-ink/10 rounded-2xl p-4 flex items-center justify-between">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.16em] text-muted font-medium">Progreso</p>
+            <p id="room-counter" class="font-serif text-2xl font-bold">Sala 1 / 3</p>
+          </div>
+          <div class="text-right">
+            <p class="text-[11px] uppercase tracking-[0.16em] text-muted font-medium">Llaves obtenidas</p>
+            <div id="keys-container" class="flex items-center justify-end gap-1.5 mt-1">
+              <!-- Se rellena con JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Barras de Virtudes Estoicas -->
+        <div class="md:col-span-7 bg-paper/90 border border-ink/10 rounded-2xl p-4">
+          <div class="grid grid-cols-2 gap-x-5 gap-y-2.5">
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <span class="font-medium">Sabiduría</span>
+                <span id="val-sabiduria" class="text-muted">0%</span>
+              </div>
+              <div class="w-full h-2 bg-ink/10 rounded-full overflow-hidden">
+                <div id="bar-sabiduria" class="bar-fill h-full bg-gold rounded-full" style="width: 0%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <span class="font-medium">Coraje</span>
+                <span id="val-coraje" class="text-muted">0%</span>
+              </div>
+              <div class="w-full h-2 bg-ink/10 rounded-full overflow-hidden">
+                <div id="bar-coraje" class="bar-fill h-full bg-rust rounded-full" style="width: 0%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <span class="font-medium">Justicia</span>
+                <span id="val-justicia" class="text-muted">0%</span>
+              </div>
+              <div class="w-full h-2 bg-ink/10 rounded-full overflow-hidden">
+                <div id="bar-justicia" class="bar-fill h-full bg-sage rounded-full" style="width: 0%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <span class="font-medium">Templanza</span>
+                <span id="val-templanza" class="text-muted">0%</span>
+              </div>
+              <div class="w-full h-2 bg-ink/10 rounded-full overflow-hidden">
+                <div id="bar-templanza" class="bar-fill h-full bg-ink rounded-full" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tarjeta de la Sala Actual -->
+      <div id="room-card" class="bg-parchment border border-ink/15 rounded-3xl p-6 sm:p-8 shadow-sm fade-in">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <span id="room-year" class="inline-block bg-goldLight/60 text-ink px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider">
+            2 años
+          </span>
+          <button id="btn-clue" class="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-gold hover:text-ink border border-gold/40 hover:border-ink/40 px-4 py-2 rounded-full transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+            Ver Pista del Libro I
+          </button>
+        </div>
+
+        <h2 id="room-title" class="font-serif text-3xl sm:text-4xl font-bold mb-3"></h2>
+        <p id="room-description" class="text-sm sm:text-base text-ink/80 leading-relaxed mb-5"></p>
+
+        <!-- Pista oculta -->
+        <div id="clue-box" class="hidden mb-6 bg-paper border-l-4 border-gold rounded-r-2xl p-4 sm:p-5 fade-in">
+          <p class="text-[11px] uppercase tracking-[0.18em] text-gold font-semibold mb-1">Pista del Libro I · Marco Aurelio</p>
+          <p id="clue-text" class="font-serif italic text-lg sm:text-xl text-ink leading-snug"></p>
+        </div>
+
+        <!-- Pregunta de los candados -->
+        <p class="text-xs uppercase tracking-[0.16em] text-muted font-semibold mb-3">Elige el candado para abrir la puerta</p>
+
+        <!-- Opciones / Candados -->
+        <div id="locks-container" class="space-y-3">
+          <!-- Se rellena con JS -->
+        </div>
+
+        <!-- Feedback tras elegir candado -->
+        <div id="feedback-box" class="hidden mt-6 bg-paper border border-ink/15 rounded-2xl p-5 sm:p-6 fade-in">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-sage">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z" />
+              </svg>
+              Candado abierto
+            </span>
+            <span id="feedback-virtue" class="text-xs font-medium bg-goldLight/70 text-ink px-3 py-1 rounded-full"></span>
+          </div>
+          <p id="feedback-text" class="text-sm sm:text-base text-ink/90 leading-relaxed mb-4"></p>
+          <div class="border-t border-ink/10 pt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <p id="feedback-parent" class="text-xs sm:text-sm text-muted italic"></p>
+            <button id="btn-next" class="w-full sm:w-auto shrink-0 bg-ink text-parchment hover:bg-gold transition-colors px-6 py-3 rounded-xl text-sm font-medium inline-flex items-center justify-center gap-2">
+              <span id="btn-next-label">Cruzar a la siguiente sala</span>
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANTALLA 3: FINAL Y CONCLUSIÓN -->
+    <section id="screen-end" class="hidden fade-in">
+      <!-- Tarjeta de Final Desbloqueado -->
+      <div class="bg-ink text-parchment rounded-3xl p-6 sm:p-10 shadow-md mb-6 relative overflow-hidden">
+        <span class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-goldLight font-semibold mb-3">
+          <span class="w-6 h-[1px] bg-goldLight"></span>
+          Archivo completado
+        </span>
+        <h2 id="ending-title" class="font-serif text-3xl sm:text-5xl font-bold mb-3"></h2>
+        <p id="ending-subtitle" class="text-parchment/80 text-sm sm:text-base leading-relaxed max-w-2xl mb-6"></p>
+
+        <!-- Balance final de virtudes -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-white/5 border border-white/10 rounded-2xl p-4">
+          <div class="text-center">
+            <p class="text-[11px] uppercase tracking-wider text-parchment/60">Sabiduría</p>
+            <p id="final-sabiduria" class="font-serif text-2xl font-bold text-goldLight">0%</p>
+          </div>
+          <div class="text-center">
+            <p class="text-[11px] uppercase tracking-wider text-parchment/60">Coraje</p>
+            <p id="final-coraje" class="font-serif text-2xl font-bold text-goldLight">0%</p>
+          </div>
+          <div class="text-center">
+            <p class="text-[11px] uppercase tracking-wider text-parchment/60">Justicia</p>
+            <p id="final-justicia" class="font-serif text-2xl font-bold text-goldLight">0%</p>
+          </div>
+          <div class="text-center">
+            <p class="text-[11px] uppercase tracking-wider text-parchment/60">Templanza</p>
+            <p id="final-templanza" class="font-serif text-2xl font-bold text-goldLight">0%</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Conclusión de agradecimiento -->
+      <div class="bg-paper border border-ink/15 rounded-3xl p-6 sm:p-10 shadow-sm mb-6">
+        <p class="text-xs uppercase tracking-[0.2em] text-gold font-semibold mb-2">Conclusión</p>
+        <h3 class="font-serif text-2xl sm:text-3xl font-bold mb-4">Mi propio Libro I para Fernando y Ángela</h3>
+        <p class="text-sm sm:text-base text-ink/85 leading-relaxed mb-5">
+          Cuando Marco Aurelio escribió <em>Meditaciones</em>, empezó dando las gracias a quienes le enseñaron a ser quien era. Si yo tuviera que escribir mi propio Libro I, sería dando las gracias por cómo estuvisteis ahí en las cosas en las que la lié:
+        </p>
+
+        <ul class="space-y-4 mb-6">
+          <li class="flex gap-3 bg-parchment border border-ink/10 rounded-2xl p-4">
+            <span class="font-serif font-bold text-gold text-xl leading-none mt-0.5">I.</span>
+            <p class="text-sm text-ink/85 leading-relaxed">
+              <strong>Cuando rompí la tele con 2 años</strong>, aprendí que las cosas materiales se rompen y se cambian, pero que el valor de una familia está en mantener la calma, quitarle hierro a lo que no tiene importancia y querer por encima de un fallo.
+            </p>
+          </li>
+          <li class="flex gap-3 bg-parchment border border-ink/10 rounded-2xl p-4">
+            <span class="font-serif font-bold text-gold text-xl leading-none mt-0.5">II.</span>
+            <p class="text-sm text-ink/85 leading-relaxed">
+              <strong>Cuando pinté la pared con 3 años</strong>, aprendí que tener iniciativa está bien, pero que vivir en casa también significa respetar los límites, asumir cuando te pasas de la raya y responsabilizarte de lo que haces.
+            </p>
+          </li>
+          <li class="flex gap-3 bg-parchment border border-ink/10 rounded-2xl p-4">
+            <span class="font-serif font-bold text-gold text-xl leading-none mt-0.5">III.</span>
+            <p class="text-sm text-ink/85 leading-relaxed">
+              <strong>Cuando me quedaron 4 en 4.º de la ESO</strong>, aprendí la lección más estoica de todas: que un mal resultado no te define, pero sí cómo reaccionas después. En lugar de hundirme, me disteis la perspectiva para apretar los dientes y seguir adelante.
+            </p>
+          </li>
+        </ul>
+
+        <p class="font-serif italic text-lg sm:text-xl text-ink leading-relaxed border-l-4 border-gold pl-4 mb-8">
+          «Gracias, Fernando y Ángela, por la paciencia infinita cuando tocaba, por los límites cuando hacían falta y por enseñarme —sin darme discursos de filosofía— que equivocarse es parte del camino siempre que uno dé la cara y aprenda de ello.»
+        </p>
+
+        <!-- Botones de acción -->
+        <div class="flex flex-col sm:flex-row gap-3">
+          <button id="btn-copy" class="flex-1 bg-sage text-parchment hover:bg-ink transition-colors px-6 py-4 rounded-2xl text-sm font-medium inline-flex items-center justify-center gap-2 shadow-sm">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            Copiar mensaje de agradecimiento
+          </button>
+          <button id="btn-copy-link-end" type="button" class="flex-1 bg-gold/15 text-ink border border-gold/40 hover:bg-gold/25 transition-colors px-6 py-4 rounded-2xl text-sm font-medium inline-flex items-center justify-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+            </svg>
+            Copiar enlace de esta app
+          </button>
+          <button id="btn-restart" class="flex-1 bg-parchment text-ink border border-ink/20 hover:border-gold hover:text-gold transition-colors px-6 py-4 rounded-2xl text-sm font-medium inline-flex items-center justify-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            Jugar otra vez para sacar otro final
+          </button>
+        </div>
+
+        <!-- Mensaje de confirmación de copiado (sin alert) -->
+        <p id="copy-toast" class="hidden mt-3 text-center text-xs sm:text-sm font-medium text-sage">
+          Mensaje copiado al portapapeles. Ya puedes pegarlo en WhatsApp para Fernando y Ángela.
+        </p>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Pie de página -->
+  <footer class="text-center py-5 px-4 text-xs text-muted border-t border-ink/5">
+    Filo reto ismael pajuelo · Inspirado en <em>Meditaciones</em> de Marco Aurelio
+  </footer>
+
+  <script>
+    // Datos de las 3 salas del Escape Room
+    const ROOMS = [
+      {
+        id: 1,
+        year: "2 años",
+        title: "Sala I — El Misterio de la Pantalla Rota",
+        description:
+          "El salón está en silencio y la televisión yace apagada con un buen golpe en la pantalla. Solo tenías dos años, pero el susto fue de los que hacen historia familiar. Para abrir la primera puerta del Archivo, decide cómo afrontar el desastre.",
+        clue: "«De mis padres aprendí que no todo daño material es una catástrofe.»",
+        locks: [
+          {
+            label: "Esconderse detrás del sofá y echarle la culpa a un fantasma.",
+            type: "evasivo",
+            virtueLabel: "Lección: Dar la cara",
+            points: { templanza: 10 },
+            feedback:
+              "Esconder el problema solo alarga el susto. Con el tiempo entendiste que en tu casa la sinceridad pesaba más que el miedo a un enfado.",
+            parentNote: "Fernando y Ángela — Incluso en los despistes pequeños, lo importante es decir la verdad."
+          },
+          {
+            label: "Reconocer la verdad y ver que, aunque hubo susto, el cariño estuvo por encima de una tele.",
+            type: "estoico",
+            virtueLabel: "+ Templanza · Fernando y Ángela",
+            points: { templanza: 35, sabiduria: 15 },
+            feedback:
+              "Una televisión se reemplaza; la calma y la confianza en familia no. Asumir lo ocurrido sin drama abrió la primera llave de tu propio Libro I.",
+            parentNote: "Fernando y Ángela — Saber distinguir entre lo material y lo que importa de verdad."
+          },
+          {
+            label: "Llorar más fuerte para intentar que no pase nada.",
+            type: "impulsivo",
+            virtueLabel: "Lección: Guardar la calma",
+            points: { coraje: 10 },
+            feedback:
+              "De pequeño el llanto es la primera reacción ante el susto, pero tus padres te enseñaron poco a poco a bajar las revoluciones antes de reaccionar.",
+            parentNote: "Fernando y Ángela — Paciencia infinita ante el ruido y el desorden."
+          }
+        ]
+      },
+      {
+        id: 2,
+        year: "3 años",
+        title: "Sala II — El Mural de la Pared",
+        description:
+          "Entras en la segunda sala: la pared blanca del salón está cubierta de rayones de colores a la altura de un niño de tres años. La creatividad se desbordó. ¿Con qué clave abres la cerradura?",
+        clue: "«Marco Aurelio decía que hay que encauzar la creatividad con orden.»",
+        locks: [
+          {
+            label: "Seguir pintando para convertirlo en arte abstracto.",
+            type: "impulsivo",
+            virtueLabel: "Lección: Poner límites",
+            points: { coraje: 15 },
+            feedback:
+              "Tener iniciativa y energía es bueno, pero sin límites acaba afectando a los demás. Aprender dónde está la raya también forma el carácter.",
+            parentNote: "Ángela y Fernando — Canalizar la energía sin apagar las ganas de crear."
+          },
+          {
+            label: "Entender que la libertad tiene límites, aprender a respetar lo común y limpiar juntos.",
+            type: "estoico",
+            virtueLabel: "+ Justicia · Ángela y Fernando",
+            points: { justicia: 35, templanza: 15 },
+            feedback:
+              "La libertad personal termina donde empieza el espacio compartido. Coger el trapo y arreglarlo juntos te enseñó a responsabilizarte de tus actos.",
+            parentNote: "Ángela y Fernando — Respeto por lo común y responsabilidad desde pequeños."
+          },
+          {
+            label: "Taparlo con un cojín y fingir que siempre fue así.",
+            type: "evasivo",
+            virtueLabel: "Lección: Responsabilidad",
+            points: { justicia: 10 },
+            feedback:
+              "Tapar un error no lo borra. Tarde o temprano hay que levantar el cojín y hacerse cargo de lo que uno ha pintado.",
+            parentNote: "Ángela y Fernando — Asumir las consecuencias con honestidad."
+          }
+        ]
+      },
+      {
+        id: 3,
+        year: "4.º de la ESO",
+        title: "Sala III — La Prueba de los 4 Suspensos",
+        description:
+          "La última puerta está bloqueada por cuatro notas rojas. No es una travesura de niño: es un bache de verdad. Tu reacción aquí definirá qué final desbloqueas en el Archivo.",
+        clue: "«El obstáculo es el camino.»",
+        locks: [
+          {
+            label: "Rendirse y pensar que no vales para estudiar.",
+            type: "evasivo",
+            virtueLabel: "Lección: Perspectiva",
+            points: { sabiduria: 10 },
+            feedback:
+              "Un mal trimestre o cuatro suspensos no definen tu valía. Rendirse antes de tiempo es convertir un bache temporal en una pared permanente.",
+            parentNote: "Fernando y Ángela — No hundirse por una mala racha."
+          },
+          {
+            label: "Enfadarse con los profesores y buscar excusas.",
+            type: "impulsivo",
+            virtueLabel: "Lección: Autocrítica",
+            points: { coraje: 15 },
+            feedback:
+              "Buscar culpables fuera alivia el orgullo un minuto, pero no resuelve ningún examen. El cambio empieza cuando miras tu parte.",
+            parentNote: "Fernando y Ángela — Dejar de buscar excusas y ponerse a ello."
+          },
+          {
+            label: "Asumir la realidad sin drama, agradecer que en casa te apoyen sin hundirte y ponerse a trabajar para remontarlo.",
+            type: "estoico",
+            virtueLabel: "+ Coraje y Sabiduría · Fernando y Ángela",
+            points: { coraje: 35, sabiduria: 35, justicia: 10 },
+            feedback:
+              "Has abierto la última cerradura como un estoico. Un mal resultado es solo información: aceptarlo, agradecer el apoyo en casa y apretar los dientes es lo que te hace avanzar.",
+            parentNote: "Fernando y Ángela — Apoyo firme cuando más hace falta remontar."
+          }
+        ]
+      }
+    ];
+
+    const WHATSAPP_MESSAGE =
+      "Papá, mamá, el otro día estuve pensando en Meditaciones de Marco Aurelio, que empieza dando las gracias a la gente que le enseñó cosas en la vida. Y me acordé de cuando rompí la tele con 2 años, cuando pinté la pared con 3 y cuando me quedaron 4 en 4.º de la ESO. Gracias de verdad por la paciencia, por los límites y por estar ahí sin hundiros cuando tocaba remontar. Os quiero.";
+
+    // Estado del juego
+    let currentRoomIndex = 0;
+    let keysCollected = 0;
+    let cluesUsed = [false, false, false];
+    let choicesMade = [];
+    let virtues = { sabiduria: 0, coraje: 0, justicia: 0, templanza: 0 };
+
+    // Referencias DOM
+    const screenIntro = document.getElementById("screen-intro");
+    const screenGame = document.getElementById("screen-game");
+    const screenEnd = document.getElementById("screen-end");
+
+    const roomCounter = document.getElementById("room-counter");
+    const keysContainer = document.getElementById("keys-container");
+    const roomYear = document.getElementById("room-year");
+    const roomTitle = document.getElementById("room-title");
+    const roomDescription = document.getElementById("room-description");
+    const clueBox = document.getElementById("clue-box");
+    const clueText = document.getElementById("clue-text");
+    const btnClue = document.getElementById("btn-clue");
+    const locksContainer = document.getElementById("locks-container");
+    const feedbackBox = document.getElementById("feedback-box");
+    const feedbackVirtue = document.getElementById("feedback-virtue");
+    const feedbackText = document.getElementById("feedback-text");
+    const feedbackParent = document.getElementById("feedback-parent");
+    const btnNext = document.getElementById("btn-next");
+    const btnNextLabel = document.getElementById("btn-next-label");
+    const roomCard = document.getElementById("room-card");
+
+    // Actualizar barras de virtudes
+    function updateVirtueBars() {
+      Object.keys(virtues).forEach((key) => {
+        const capped = Math.min(100, virtues[key]);
+        document.getElementById(`bar-${key}`).style.width = `${capped}%`;
+        document.getElementById(`val-${key}`).textContent = `${capped}%`;
+      });
+    }
+
+    // Actualizar iconos de llaves
+    function updateKeys() {
+      keysContainer.innerHTML = "";
+      for (let i = 0; i < ROOMS.length; i++) {
+        const unlocked = i < keysCollected;
+        const badge = document.createElement("span");
+        badge.className = `w-7 h-7 rounded-full flex items-center justify-center border transition-all ${
+          unlocked
+            ? "bg-gold border-gold text-parchment shadow-sm"
+            : "bg-transparent border-ink/20 text-ink/25"
+        }`;
+        badge.innerHTML = unlocked
+          ? `<svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M12.65 10A5.99 5.99 0 007 6c-3.31 0-6 2.69-6 6s2.69 6 6 6a5.99 5.99 0 005.65-4H17v4h4v-4h2v-4H12.65zM7 14c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/></svg>`
+          : `<svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>`;
+        keysContainer.appendChild(badge);
+      }
+    }
+
+    // Renderizar sala actual
+    function renderRoom() {
+      const room = ROOMS[currentRoomIndex];
+      roomCounter.textContent = `Sala ${currentRoomIndex + 1} / ${ROOMS.length}`;
+      roomYear.textContent = room.year;
+      roomTitle.textContent = room.title;
+      roomDescription.textContent = room.description;
+      clueText.textContent = room.clue;
+
+      // Reset de pista y feedback
+      clueBox.classList.add("hidden");
+      btnClue.textContent = "Ver Pista del Libro I";
+      btnClue.disabled = false;
+      feedbackBox.classList.add("hidden");
+
+      // Re-disparar animación
+      roomCard.classList.remove("fade-in");
+      void roomCard.offsetWidth;
+      roomCard.classList.add("fade-in");
+
+      // Renderizar candados
+      locksContainer.innerHTML = "";
+      room.locks.forEach((lock, index) => {
+        const btn = document.createElement("button");
+        btn.className =
+          "lock-card w-full text-left bg-paper/70 border border-ink/15 rounded-2xl p-4 sm:p-5 flex items-start gap-3.5 focus:outline-none";
+        btn.innerHTML = `
+          <span class="shrink-0 w-7 h-7 rounded-full border border-ink/20 bg-parchment flex items-center justify-center text-xs font-serif font-bold text-ink mt-0.5">
+            ${String.fromCharCode(65 + index)}
+          </span>
+          <span class="text-sm sm:text-base text-ink/90 leading-snug">${lock.label}</span>
+        `;
+        btn.addEventListener("click", () => selectLock(index, btn));
+        locksContainer.appendChild(btn);
+      });
+
+      btnNextLabel.textContent =
+        currentRoomIndex === ROOMS.length - 1
+          ? "Abrir el Final del Archivo"
+          : "Cruzar a la siguiente sala";
+    }
+
+    // Al seleccionar un candado
+    function selectLock(lockIndex, selectedBtn) {
+      const room = ROOMS[currentRoomIndex];
+      const lock = room.locks[lockIndex];
+
+      // Desactivar todos los botones
+      const allBtns = locksContainer.querySelectorAll("button");
+      allBtns.forEach((b) => {
+        b.disabled = true;
+        b.classList.add("opacity-50", "cursor-not-allowed");
+      });
+
+      // Destacar el seleccionado
+      selectedBtn.classList.remove("opacity-50");
+      selectedBtn.classList.add("border-gold", "bg-goldLight/30", "ring-1", "ring-gold");
+
+      // Guardar decisión y sumar virtudes
+      choicesMade.push(lock.type);
+      keysCollected++;
+      Object.entries(lock.points).forEach(([k, val]) => {
+        virtues[k] = Math.min(100, virtues[k] + val);
+      });
+
+      updateKeys();
+      updateVirtueBars();
+
+      // Mostrar feedback
+      feedbackVirtue.textContent = lock.virtueLabel;
+      feedbackText.textContent = lock.feedback;
+      feedbackParent.textContent = lock.parentNote;
+      feedbackBox.classList.remove("hidden");
+    }
+
+    // Calcular y mostrar pantalla final
+    function showEnding() {
+      screenGame.classList.add("hidden");
+      screenEnd.classList.remove("hidden");
+
+      const usedAllClues = cluesUsed.every(Boolean);
+      const stoicCount = choicesMade.filter((c) => c === "estoico").length;
+
+      let title = "";
+      let subtitle = "";
+
+      if (usedAllClues) {
+        title = "Final de la Gratitud Pura";
+        subtitle =
+          "Abriste las tres pistas de Marco Aurelio antes de cerrar el Archivo. No solo superaste las salas, sino que entendiste el verdadero sentido del Libro I: detenerse a recordar y agradecer a quienes te enseñaron a caminar.";
+      } else if (stoicCount >= 2) {
+        title = "Final del Filósofo en Casa";
+        subtitle =
+          "La mayoría de tus decisiones fueron serenas y reflexivas. Has interiorizado lo mejor de Fernando y Ángela: que todo error, desde una tele rota hasta cuatro suspensos, es material para crecer con calma.";
+      } else {
+        title = "Final del Superviviente";
+        subtitle =
+          "Tu camino tuvo tropiezos, reacciones impulsivas y algún intento de esconder el problema, pero llegaste hasta el final. Igual que en la vida real, lo que importa es mirar atrás con perspectiva y seguir aprendiendo.";
+      }
+
+      document.getElementById("ending-title").textContent = title;
+      document.getElementById("ending-subtitle").textContent = subtitle;
+
+      document.getElementById("final-sabiduria").textContent = `${Math.min(100, virtues.sabiduria)}%`;
+      document.getElementById("final-coraje").textContent = `${Math.min(100, virtues.coraje)}%`;
+      document.getElementById("final-justicia").textContent = `${Math.min(100, virtues.justicia)}%`;
+      document.getElementById("final-templanza").textContent = `${Math.min(100, virtues.templanza)}%`;
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Reiniciar juego
+    function resetGame() {
+      currentRoomIndex = 0;
+      keysCollected = 0;
+      cluesUsed = [false, false, false];
+      choicesMade = [];
+      virtues = { sabiduria: 0, coraje: 0, justicia: 0, templanza: 0 };
+      document.getElementById("copy-toast").classList.add("hidden");
+
+      updateKeys();
+      updateVirtueBars();
+
+      screenEnd.classList.add("hidden");
+      screenIntro.classList.add("hidden");
+      screenGame.classList.remove("hidden");
+
+      renderRoom();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Eventos
+    document.getElementById("btn-start").addEventListener("click", () => {
+      screenIntro.classList.add("hidden");
+      screenGame.classList.remove("hidden");
+      updateKeys();
+      updateVirtueBars();
+      renderRoom();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    btnClue.addEventListener("click", () => {
+      cluesUsed[currentRoomIndex] = true;
+      clueBox.classList.remove("hidden");
+      btnClue.textContent = "Pista revelada";
+      btnClue.disabled = true;
+      // Pequeño bono reflexivo
+      virtues.sabiduria = Math.min(100, virtues.sabiduria + 5);
+      updateVirtueBars();
+    });
+
+    btnNext.addEventListener("click", () => {
+      if (currentRoomIndex < ROOMS.length - 1) {
+        currentRoomIndex++;
+        renderRoom();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        showEnding();
+      }
+    });
+
+    document.getElementById("btn-restart").addEventListener("click", resetGame);
+
+    function copyTextFallback(text, onSuccess, onError) {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        const ok = document.execCommand("copy");
+        if (ok) {
+          onSuccess();
+        } else {
+          onError();
+        }
+      } catch (err) {
+        onError();
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function handleCopyAppLink() {
+      const currentUrl = window.location.href || "";
+      const linkBox = document.getElementById("link-feedback");
+      const linkMsg = document.getElementById("link-feedback-msg");
+      const hasHttpLink = /^https?:\/\//i.test(currentUrl);
+
+      const textToCopy = hasHttpLink
+        ? currentUrl
+        : "Filo reto ismael pajuelo — Sube este archivo HTML a un alojamiento web (como GitHub Pages o Netlify) para obtener un enlace público.";
+
+      copyTextFallback(
+        textToCopy,
+        () => {
+          linkMsg.textContent = hasHttpLink
+            ? `Enlace copiado: ${currentUrl}`
+            : "Aviso copiado: actualmente estás viendo el archivo en local/vista previa sin URL pública asignada.";
+          linkBox.classList.remove("hidden");
+        },
+        () => {
+          linkMsg.textContent = hasHttpLink
+            ? `Copia manual este enlace: ${currentUrl}`
+            : "Este archivo aún no tiene una URL pública asignada en este entorno.";
+          linkBox.classList.remove("hidden");
+        }
+      );
+    }
+
+    document.getElementById("btn-copy-link").addEventListener("click", handleCopyAppLink);
+    document.getElementById("btn-copy-link-end").addEventListener("click", handleCopyAppLink);
+
+    document.getElementById("btn-copy").addEventListener("click", () => {
+      copyTextFallback(
+        WHATSAPP_MESSAGE,
+        () => {
+          document.getElementById("copy-toast").textContent =
+            "Mensaje copiado al portapapeles. Ya puedes pegarlo en WhatsApp para Fernando y Ángela.";
+          document.getElementById("copy-toast").classList.remove("hidden");
+        },
+        () => {
+          document.getElementById("copy-toast").textContent =
+            "No se pudo copiar automáticamente. Puedes seleccionar y copiar el texto de la conclusión.";
+          document.getElementById("copy-toast").classList.remove("hidden");
+        }
+      );
+    });
+  </script>
+</body>
+</html>
